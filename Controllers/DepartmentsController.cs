@@ -125,6 +125,7 @@ namespace StudentMVCLab.Controllers
             }
 
             var department = await _context.Departments
+                .Include(d => d.Courses)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (department == null)
             {
@@ -148,7 +149,7 @@ namespace StudentMVCLab.Controllers
             if (department.Courses.Any())
             {
                 ModelState.AddModelError(string.Empty,
-                    "Cannot delete this department because it still has assigned courses.");
+                    $"Cannot delete this department because it still has {department.Courses.Count} assigned course(s).");
                 return View("Delete", department);
             }
 
