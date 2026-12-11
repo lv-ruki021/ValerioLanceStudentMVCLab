@@ -50,7 +50,7 @@ namespace StudentMVCLab.Controllers
         public IActionResult Create()
         {
             ViewData["CourseId"] = new SelectList(_context.Courses, "Id", "Title");
-            ViewData["StudentId"] = new SelectList(_context.Students, "Id", "Course");
+            ViewData["StudentId"] = new SelectList(_context.Students, "Id", "Name");
             return View();
         }
 
@@ -68,7 +68,7 @@ namespace StudentMVCLab.Controllers
                 return RedirectToAction(nameof(Index));
             }
             ViewData["CourseId"] = new SelectList(_context.Courses, "Id", "Title", enrollment.CourseId);
-            ViewData["StudentId"] = new SelectList(_context.Students, "Id", "Course", enrollment.StudentId);
+            ViewData["StudentId"] = new SelectList(_context.Students, "Id", "Name", enrollment.StudentId);
             return View(enrollment);
         }
 
