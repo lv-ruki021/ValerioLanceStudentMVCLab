@@ -40,7 +40,7 @@ namespace StudentMVCLab.Controllers
             ViewBag.Departments = new SelectList(await _context.Departments.ToListAsync(), "Id", "Name", departmentId);
             ViewBag.CurrentSearch = searchString;
 
-            return View(await query.ToListAsync());
+            return View(await query.OrderBy(c => c.Title).ToListAsync());
         }
 
         // GET: Courses/Details/5
